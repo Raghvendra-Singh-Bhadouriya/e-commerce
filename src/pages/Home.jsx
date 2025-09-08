@@ -103,9 +103,10 @@ const Home = () => {
 
     return(
         <>
-        <div className="mt-20">
-            <p>Home</p>
-            <div>
+        <div className="mt-20 flex p-[2%]">
+            {/* <p>Home</p> */}
+            <div className="w-[20%] text-center mt-[2%]">
+                <p className="text-gray-400 font-bold">Filter By Category</p>
                 <select
                 name="category"
                 value={state.category}
@@ -116,7 +117,7 @@ const Home = () => {
                         value: e.target.value
                     })
                 }
-                className="border p-2 rounded"
+                className="border border-blue-300 p-2 rounded"
                 >
                     <option value="all">All</option>
                     <option value="clothes">Clothes</option>
@@ -136,6 +137,8 @@ const Home = () => {
                     <option value="kitchen appliances">Kitchen Appliances</option>
                     <option value="tablet">Tablet</option>
                 </select>
+
+                <p className="mt-[5%] text-gray-400 font-bold">Sort By Price</p>
                 <select 
                 name="sort"
                 value={state.sort}
@@ -146,14 +149,14 @@ const Home = () => {
                         value: e.target.value,
                     })
                 }
-                className="border p-2 rounded"
+                className="border border-blue-300 p-2 rounded"
                 >
                     <option value="all">All</option>
                     <option value="hightolow">High to Low</option>
                     <option value="lowtohigh">Low to High</option>
                 </select>
             </div>
-            <div className="w-[80%] m-auto">
+            <div className="w-[80%]">
                 {state.loading ? (
                     <p className="text-center mt-[10%] text-gray-400 h-screen">Data is fetching...</p>
                 ) : (
